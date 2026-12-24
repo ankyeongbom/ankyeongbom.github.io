@@ -1,0 +1,980 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>안경가게 봄</title>
+<meta name="description" content="대전 유성구 지족동·노은동·노은2동(노은역 3번 출구) 안경가게 봄 — 30년 경력 1인 맞춤 누진다초점, 어린이 근시관리(마이오스마트), 양안시기능 정밀 검사, 오클리·스포츠고글 도수가공. 매일 10:00~20:00 영업, 지하주차장 2시간 무료.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Optician",
+  "name": "안경가게 봄",
+  "description": "대전 유성구 지족동 노은역 인근 누진다초점, 어린이 근시관리(호야 마이오스마트), 양안시기능 정밀 검사 전문 안경원",
+  "telephone": "042-823-2070",
+  "address": {
+    "@type": "PostalAddress",
+    "addressCountry": "KR",
+    "addressRegion": "대전광역시",
+    "addressLocality": "유성구",
+    "streetAddress": "은구비로 36 월드코아 1층 117호 (지족동)"
+  },
+  "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": 36.375573,
+    "longitude": 127.319022
+  },
+  "openingHours": "Mo-Su 10:00-20:00",
+  "foundingDate": "2012-06-13",
+  "sameAs": [
+    "https://blog.naver.com/kse2244",
+    "https://ankyeongbom.tistory.com",
+    "https://www.instagram.com/ankyeong_bom/",
+    "https://www.threads.com/@ankyeong_bom",
+    "https://m.place.naver.com/place/30815865/home",
+    "https://place.map.kakao.com/17915785"
+  ]
+}
+</script>
+<style>
+/*
+  디자인 구상:
+  1) 따뜻한 원목 진열장 위의 황동 안경테 카탈로그(아이보리 + 브라운 + 골드)
+  2) 정밀 검안실의 검은 시력표 차트(다크 슬레이트 + 형광 그린)
+  3) 지족동 간판의 '봄' 초록색을 닮은 정갈한 안경원 안내판(맑은 스톤 화이트 + 깊은 봄 초록) -> 선택!
+  이곳만의 결: 30년 경력 1인 안경원의 차분한 신뢰감과 실제 매장 간판의 '봄' 초록색(#1d6b4c)을 중심색으로 두고,
+  넓은 여백과 단정한 구분선 위에 실제 매장 사진(간판·검안실·내부)과 바로 누르는 예약·지도(카카오맵·티맵) 동선을 올린다.
+*/
+:root {
+  --bg: #f6f7f4;
+  --surface: #ffffff;
+  --surface-soft: #eef2ed;
+  --ink: #17201c;
+  --muted: #526058;
+  --line: #d9e1db;
+  --green: #1d6b4c;
+  --green-dark: #145038;
+  --green-soft: #e3efe9;
+  --green-tint: #b8dac9;
+  --radius: 18px;
+  --maxw: 1080px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #111614;
+    --surface: #18201c;
+    --surface-soft: #1f2a24;
+    --ink: #eff3f0;
+    --muted: #a6b4ac;
+    --line: #2d3a33;
+    --green: #4fb085;
+    --green-dark: #3b916b;
+    --green-soft: #1e352b;
+    --green-tint: #2d5946;
+  }
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  padding-bottom: calc(84px + env(safe-area-inset-bottom));
+}
+
+img { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+
+.container {
+  width: 100%;
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* 상단 안내 줄 */
+.topbar {
+  background: var(--green-dark);
+  color: #f3f8f5;
+  font-size: 13px;
+  line-height: 1.4;
+}
+.topbar-inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px 16px;
+  padding: 10px 0;
+}
+.topbar a {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* 헤더 */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: color-mix(in srgb, var(--bg) 92%, transparent);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line);
+}
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 0;
+}
+.brand {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  font-family: "Hahmlet", "Pretendard", serif;
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+.brand .bom {
+  color: var(--green);
+}
+.brand-sub {
+  font-family: "Pretendard", sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--muted);
+  margin-left: 4px;
+}
+.nav {
+  display: none;
+  align-items: center;
+  gap: 20px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--muted);
+}
+.nav a:hover { color: var(--green); }
+.header-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 0 16px;
+  border-radius: 999px;
+  background: var(--green);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: transform 0.12s ease, background 0.15s ease;
+}
+.header-cta:active { transform: scale(0.97); }
+@media (prefers-color-scheme: dark) {
+  .header-cta { color: #0e1813; }
+}
+
+/* 히어로 */
+.hero {
+  padding: 36px 0 40px;
+}
+.hero-grid {
+  display: grid;
+  gap: 28px;
+  align-items: center;
+}
+.hero-eyebrow {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--green);
+  margin: 0 0 12px;
+}
+.hero h1 {
+  font-family: "Hahmlet", "Pretendard", serif;
+  font-size: clamp(28px, 6vw, 46px);
+  line-height: 1.24;
+  letter-spacing: -0.025em;
+  margin: 0 0 16px;
+  font-weight: 700;
+}
+.hero h1 span {
+  color: var(--green);
+}
+.hero-lead {
+  font-size: 16px;
+  color: var(--muted);
+  margin: 0 0 24px;
+  max-width: 560px;
+}
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 48px;
+  padding: 0 18px;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 600;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease;
+}
+.btn:active { transform: scale(0.98); }
+.btn-primary {
+  background: var(--green);
+  border-color: var(--green);
+  color: #fff;
+}
+@media (prefers-color-scheme: dark) {
+  .btn-primary { color: #0e1813; }
+}
+.btn-soft {
+  background: var(--green-soft);
+  border-color: var(--green-tint);
+  color: var(--green-dark);
+}
+@media (prefers-color-scheme: dark) {
+  .btn-soft { color: #dff2e8; }
+}
+.hero-photo-wrap {
+  border-radius: 22px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  aspect-ratio: 4 / 3;
+}
+.hero-photo-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 42%;
+}
+
+/* 핵심 정보 스트립 */
+.quick-strip {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin-top: 24px;
+}
+.quick-item {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 14px 16px;
+}
+.quick-label {
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+.quick-val {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+/* 공통 섹션 */
+section {
+  padding: 44px 0;
+  border-top: 1px solid var(--line);
+}
+.section-head {
+  margin-bottom: 24px;
+}
+.section-head h2 {
+  font-family: "Hahmlet", "Pretendard", serif;
+  font-size: clamp(23px, 4vw, 31px);
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+  margin: 0 0 8px;
+}
+.section-head p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 15px;
+  max-width: 620px;
+}
+
+/* 전문 분야 3가지 */
+.pillars {
+  display: grid;
+  gap: 16px;
+}
+.pillar {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 24px;
+}
+.pillar-num {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--green);
+  margin-bottom: 8px;
+}
+.pillar h3 {
+  font-size: 20px;
+  margin: 0 0 10px;
+  letter-spacing: -0.015em;
+}
+.pillar p {
+  margin: 0 0 14px;
+  font-size: 15px;
+  color: var(--muted);
+}
+.pillar ul {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 14px;
+  color: var(--ink);
+}
+.pillar li + li { margin-top: 6px; }
+
+/* 검사 과정 */
+.exam-layout {
+  display: grid;
+  gap: 24px;
+  align-items: center;
+}
+.exam-photo {
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  aspect-ratio: 4 / 3;
+}
+.exam-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 48%;
+}
+.steps {
+  display: grid;
+  gap: 14px;
+}
+.step {
+  display: grid;
+  grid-template-columns: 36px 1fr;
+  gap: 14px;
+  align-items: start;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 18px;
+}
+.step-num {
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  background: var(--green);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 15px;
+}
+@media (prefers-color-scheme: dark) {
+  .step-num { color: #0e1813; }
+}
+.step h3 {
+  margin: 0 0 4px;
+  font-size: 17px;
+}
+.step p {
+  margin: 0;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+/* 취급 브랜드 */
+.brands-layout {
+  display: grid;
+  gap: 24px;
+  align-items: start;
+}
+.brand-box {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 22px;
+}
+.brand-group + .brand-group {
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+}
+.brand-group-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--green);
+  margin: 0 0 12px;
+}
+.brand-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.brand-tag {
+  padding: 9px 14px;
+  border-radius: 10px;
+  background: var(--surface-soft);
+  border: 1px solid var(--line);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+}
+.brand-note {
+  margin: 16px 0 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+.interior-photo {
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  aspect-ratio: 4 / 3;
+}
+.interior-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* 안경 이야기 & 채널 */
+.channel-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+.channel-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 18px 20px;
+  transition: border-color 0.15s ease, transform 0.12s ease;
+}
+.channel-card:hover { border-color: var(--green); }
+.channel-card:active { transform: scale(0.99); }
+.channel-title {
+  font-size: 16px;
+  font-weight: 700;
+  margin-bottom: 2px;
+}
+.channel-desc {
+  font-size: 13px;
+  color: var(--muted);
+}
+.channel-arrow {
+  font-size: 18px;
+  color: var(--green);
+  flex-shrink: 0;
+}
+
+/* 매장 안내 */
+.info-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 24px;
+}
+.info-list {
+  display: grid;
+  gap: 14px;
+}
+.info-row {
+  display: grid;
+  grid-template-columns: 82px 1fr;
+  gap: 12px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--line);
+  font-size: 15px;
+}
+.info-row:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+.info-key {
+  font-weight: 700;
+  color: var(--muted);
+  font-size: 14px;
+}
+.info-val {
+  color: var(--ink);
+  word-break: keep-all;
+}
+.map-actions {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin-top: 22px;
+}
+.btn-kakao {
+  background: #fee500;
+  border-color: #eed600;
+  color: #191919;
+}
+.btn-tmap {
+  background: #222938;
+  border-color: #222938;
+  color: #ffffff;
+}
+@media (prefers-color-scheme: dark) {
+  .btn-tmap {
+    background: #2b354b;
+    border-color: #3d4b69;
+  }
+}
+
+/* FAQ */
+.faq-list {
+  display: grid;
+  gap: 10px;
+}
+details.faq-item {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  overflow: hidden;
+}
+details.faq-item summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 18px 20px;
+  font-size: 15px;
+  font-weight: 600;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  min-height: 52px;
+}
+details.faq-item summary::-webkit-details-marker { display: none; }
+details.faq-item summary::after {
+  content: "+";
+  font-size: 20px;
+  font-weight: 400;
+  color: var(--green);
+  flex-shrink: 0;
+}
+details.faq-item[open] summary::after {
+  content: "−";
+}
+.faq-body {
+  padding: 0 20px 18px;
+  font-size: 14px;
+  color: var(--muted);
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
+}
+
+/* 푸터 */
+footer {
+  border-top: 1px solid var(--line);
+  padding: 28px 0 36px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.footer-brand {
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 6px;
+}
+
+/* 모바일 하단 고정 바 */
+.bottom-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 30;
+  background: color-mix(in srgb, var(--surface) 95%, transparent);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-top: 1px solid var(--line);
+  padding: 8px 12px calc(8px + env(safe-area-inset-bottom));
+}
+.bottom-grid {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+}
+.bottom-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  background: var(--surface-soft);
+  color: var(--ink);
+  border: 1px solid var(--line);
+}
+.bottom-btn.primary {
+  background: var(--green);
+  border-color: var(--green);
+  color: #fff;
+}
+@media (prefers-color-scheme: dark) {
+  .bottom-btn.primary { color: #0e1813; }
+}
+
+/* 태블릿·PC 반응형 */
+@media (min-width: 760px) {
+  body { padding-bottom: 0; }
+  .bottom-bar { display: none; }
+  .nav { display: flex; }
+  .hero { padding: 52px 0 48px; }
+  .hero-grid { grid-template-columns: 1.08fr 0.92fr; gap: 40px; }
+  .quick-strip { grid-template-columns: repeat(4, 1fr); }
+  .pillars { grid-template-columns: repeat(3, 1fr); }
+  .exam-layout { grid-template-columns: 0.9fr 1.1fr; gap: 36px; }
+  .brands-layout { grid-template-columns: 1.1fr 0.9fr; gap: 32px; }
+  .channel-grid { grid-template-columns: repeat(2, 1fr); }
+  .map-actions { grid-template-columns: repeat(4, 1fr); }
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="container topbar-inner">
+    <span>대전 유성구 은구비로 36 월드코아 1층 117호 · 매일 10:00–20:00 (일요일 영업)</span>
+    <a href="tel:042-823-2070">전화 상담 042-823-2070</a>
+  </div>
+</div>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="#top" class="brand">
+      안경가게 <span class="bom">봄</span>
+      <span class="brand-sub">since 2012</span>
+    </a>
+    <nav class="nav" aria-label="주요 메뉴">
+      <a href="#focus">전문 분야</a>
+      <a href="#exam">검사 과정</a>
+      <a href="#brands">브랜드</a>
+      <a href="#channels">안경 이야기</a>
+      <a href="#info">오시는 길</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="header-cta" href="https://m.booking.naver.com/booking/6/bizes/1798310/items/8303871" target="_blank" rel="noopener">네이버 예약</a>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <div class="container">
+      <div class="hero-grid">
+        <div>
+          <p class="hero-eyebrow">대전 지족동 · 노은동 · 노은2동 · 노은역 3번 출구 · 누진다초점 · 어린이 근시관리 · 양안시기능 검사</p>
+          <h1>안경을 맞추기 전에,<br><span>두 눈의 균형</span>부터 봅니다.</h1>
+          <p class="hero-lead">안경가게 봄은 도수만 빠르게 재는 곳이 아닙니다. 30년 경력 안경사가 두 눈이 함께 일하는 방식부터 생활 습관까지 1:1로 살펴, 편하게 오래 쓰는 안경을 제안합니다.</p>
+          <div class="btn-row">
+            <a class="btn btn-primary" href="https://m.booking.naver.com/booking/6/bizes/1798310/items/8303871" target="_blank" rel="noopener">네이버 예약하기</a>
+            <a class="btn btn-soft" href="tel:042-823-2070">전화 상담 042-823-2070</a>
+            <a class="btn" href="https://m.place.naver.com/place/30815865/home" target="_blank" rel="noopener">네이버 플레이스</a>
+          </div>
+        </div>
+        <div class="hero-photo-wrap">
+          <img src="exterior.jpg" alt="대전 지족동 월드코아 1층 안경가게 봄 매장 외관과 간판">
+        </div>
+      </div>
+
+      <div class="quick-strip">
+        <div class="quick-item">
+          <div class="quick-label">영업시간</div>
+          <div class="quick-val">매일 10:00–20:00 (일요일 영업)</div>
+        </div>
+        <div class="quick-item">
+          <div class="quick-label">주차 안내</div>
+          <div class="quick-val">지하주차장 2시간 무료 (40대)</div>
+        </div>
+        <div class="quick-item">
+          <div class="quick-label">간편·지역화폐 결제</div>
+          <div class="quick-val">온통대전 · 온누리 QR · Npay</div>
+        </div>
+        <div class="quick-item">
+          <div class="quick-label">방문 안내</div>
+          <div class="quick-val">예약 우선 · 반려동물 동반 가능</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section id="focus">
+    <div class="container">
+      <div class="section-head">
+        <h2>세 가지에 집중합니다</h2>
+        <p>연령과 생활 방식이 다른 세 가지 눈 고민을, 각각의 검사 기준과 맞춤 피팅으로 차근차근 다룹니다.</p>
+      </div>
+      <div class="pillars">
+        <article class="pillar">
+          <div class="pillar-num">01 · 누진다초점</div>
+          <h3>편하게 적응하는 다초점</h3>
+          <p>먼 곳부터 가까운 글씨까지 자연스럽게 이어지는 시야. 초기 노안으로 처음 시작하는 분도, 기존 다초점이 어지러웠던 분도 두 눈의 균형부터 확인합니다.</p>
+          <ul>
+            <li>호야 · 토카이 · 세이코 정품 취급</li>
+            <li>업무·운전·생활 거리별 맞춤 설계</li>
+            <li>착용 자세와 프레임 피팅 정밀 조정</li>
+          </ul>
+        </article>
+        <article class="pillar">
+          <div class="pillar-num">02 · 어린이 근시관리</div>
+          <h3>성장기 아이 눈 관리</h3>
+          <p>호야 마이오스마트(변색 카멜레온 · 클리어) 정품 취급점입니다. 실내외 생활 패턴에 맞춰 렌즈를 상담하고 정기적인 검사로 변화를 챙깁니다.</p>
+          <ul>
+            <li>호야 마이오스마트 정품 상담·처방</li>
+            <li>아이 얼굴형에 맞춘 흘러내림 방지 피팅</li>
+            <li>눈 질환 의심 시 안과 진료 우선 안내</li>
+          </ul>
+        </article>
+        <article class="pillar">
+          <div class="pillar-num">03 · 양안시기능 검사</div>
+          <h3>쉽게 피로한 눈의 원인 확인</h3>
+          <p>시력은 잘 나오는데 눈이 쉽게 피로하고, 책 줄을 놓치거나 두통이 잦다면 두 눈이 함께 초점을 맞추는 기능의 문제일 수 있습니다.</p>
+          <ul>
+            <li>두 눈을 뜨고 진행하는 양안 개방 굴절검사</li>
+            <li>협응·조절 기능 확인 및 프리즘 렌즈 상담</li>
+            <li>오클리 · 스포츠고글 정품 도수가공</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="exam">
+    <div class="container">
+      <div class="section-head">
+        <h2>검사부터 다릅니다</h2>
+        <p>좋은 안경은 측정 숫자가 아니라 편안한 시야에서 시작됩니다. 프라이빗 검안실에서 1:1로 꼼꼼히 진행합니다.</p>
+      </div>
+      <div class="exam-layout">
+        <div class="exam-photo">
+          <img src="exam.jpg" alt="안경가게 봄 프라이빗 정밀 검안실 내부">
+        </div>
+        <div class="steps">
+          <div class="step">
+            <div class="step-num">1</div>
+            <div>
+              <h3>정밀 굴절 · 각막 측정</h3>
+              <p>기본 굴절 상태와 각막 곡률, 기존 착용 안경의 도수와 피팅 상태를 꼼꼼히 비교합니다.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">2</div>
+            <div>
+              <h3>양안시기능 · 균형 확인</h3>
+              <p>두 눈이 함께 일하는 방식, 조절력과 협응 상태를 확인해 어지러움과 피로의 원인을 찾습니다.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">3</div>
+            <div>
+              <h3>생활 맞춤 처방 · 정밀 피팅</h3>
+              <p>검사 결과를 바탕으로 렌즈와 프레임을 고르고, 얼굴형과 착용 습관에 맞게 피팅·가공해 마무리합니다.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="brands">
+    <div class="container">
+      <div class="section-head">
+        <h2>취급 브랜드</h2>
+        <p>오래 써도 편한 프레임과 검증된 기능성 렌즈를 엄선해 소개합니다.</p>
+      </div>
+      <div class="brands-layout">
+        <div class="brand-box">
+          <div class="brand-group">
+            <div class="brand-group-title">안경테 · 선글라스 · 스포츠고글</div>
+            <div class="brand-tags">
+              <span class="brand-tag">오클리 (OAKLEY)</span>
+              <span class="brand-tag">가메만넨 (KameManNen)</span>
+              <span class="brand-tag">아이씨베를린 (ic! berlin)</span>
+              <span class="brand-tag">라인아트 (Line Art)</span>
+              <span class="brand-tag">래쉬 (LASH)</span>
+              <span class="brand-tag">어크루 (ACCRUE)</span>
+              <span class="brand-tag">지하퍼 (G.HOPPER)</span>
+            </div>
+          </div>
+          <div class="brand-group">
+            <div class="brand-group-title">프리미엄 · 기능성 렌즈</div>
+            <div class="brand-tags">
+              <span class="brand-tag">호야 (HOYA)</span>
+              <span class="brand-tag">마이오스마트</span>
+              <span class="brand-tag">토카이 (TOKAI)</span>
+              <span class="brand-tag">세이코 (SEIKO)</span>
+            </div>
+          </div>
+          <p class="brand-note">입고 모델은 시기에 따라 달라질 수 있습니다. 찾으시는 모델이나 오클리·스포츠고글 도수가공 문의는 042-823-2070으로 편하게 연락해 주세요.</p>
+        </div>
+        <div class="interior-photo">
+          <img src="interior.jpg" alt="안경가게 봄 밝고 정돈된 매장 내부와 안경테 진열대">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="channels">
+    <div class="container">
+      <div class="section-head">
+        <h2>안경 이야기 &amp; 채널</h2>
+        <p>누진다초점 적응 사례, 어린이 근시관리, 양안시기능 검사 이야기를 꾸준히 기록하고 있습니다.</p>
+      </div>
+      <div class="channel-grid">
+        <a class="channel-card" href="https://blog.naver.com/kse2244" target="_blank" rel="noopener">
+          <div>
+            <div class="channel-title">네이버 블로그</div>
+            <div class="channel-desc">양안시 검사 · 다초점 · 마이오스마트 이야기 모음</div>
+          </div>
+          <span class="channel-arrow">→</span>
+        </a>
+        <a class="channel-card" href="https://ankyeongbom.tistory.com" target="_blank" rel="noopener">
+          <div>
+            <div class="channel-title">티스토리</div>
+            <div class="channel-desc">핵심 안경 정보와 매장 소식 정리 노트</div>
+          </div>
+          <span class="channel-arrow">→</span>
+        </a>
+        <a class="channel-card" href="https://www.instagram.com/ankyeong_bom/" target="_blank" rel="noopener">
+          <div>
+            <div class="channel-title">인스타그램 @ankyeong_bom</div>
+            <div class="channel-desc">매장 소식과 계절별 눈 관리 안내</div>
+          </div>
+          <span class="channel-arrow">→</span>
+        </a>
+        <a class="channel-card" href="https://www.threads.com/@ankyeong_bom" target="_blank" rel="noopener">
+          <div>
+            <div class="channel-title">스레드 @ankyeong_bom</div>
+            <div class="channel-desc">짧고 알찬 안경 상식과 매장 근황</div>
+          </div>
+          <span class="channel-arrow">→</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section id="info">
+    <div class="container">
+      <div class="section-head">
+        <h2>매장 안내 · 오시는 길</h2>
+        <p>대전 지족동·노은동·노은2동 노은역 3번 출구 인근, 월드코아 건물 1층에 자리하고 있습니다.</p>
+      </div>
+      <div class="info-card">
+        <div class="info-list">
+          <div class="info-row">
+            <div class="info-key">상호</div>
+            <div class="info-val">안경가게 봄 (2012년 6월 개업)</div>
+          </div>
+          <div class="info-row">
+            <div class="info-key">주소</div>
+            <div class="info-val">대전 유성구 은구비로 36 월드코아 1층 117호 (지족동 · 노은동 · 노은2동 인근)</div>
+          </div>
+          <div class="info-row">
+            <div class="info-key">전화</div>
+            <div class="info-val"><a href="tel:042-823-2070" style="color: var(--green); font-weight: 700;">042-823-2070</a></div>
+          </div>
+          <div class="info-row">
+            <div class="info-key">영업시간</div>
+            <div class="info-val">매일 10:00 – 20:00 (일요일도 정상 영업)</div>
+          </div>
+          <div class="info-row">
+            <div class="info-key">주차</div>
+            <div class="info-val">월드코아 건물 지하 주차장 2시간 무료 (40대)</div>
+          </div>
+          <div class="info-row">
+            <div class="info-key">결제</div>
+            <div class="info-val">카드 · 현금 · Npay 커넥트 · 온통대전 · 온누리 QR 가맹점</div>
+          </div>
+        </div>
+        <div class="map-actions">
+          <a class="btn btn-primary" href="https://m.booking.naver.com/booking/6/bizes/1798310/items/8303871" target="_blank" rel="noopener">네이버 예약</a>
+          <a class="btn" href="tel:042-823-2070">전화하기</a>
+          <a class="btn btn-kakao" href="https://place.map.kakao.com/17915785" target="_blank" rel="noopener">카카오맵</a>
+          <a class="btn btn-tmap" href="https://www.tmap.co.kr/tmap2/mobile/route.jsp?name=%EC%95%88%EA%B2%BD%EA%B0%80%EA%B2%8C%EB%B4%84&lon=127.319022&lat=36.375573" target="_blank" rel="noopener">티맵</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="container">
+      <div class="section-head">
+        <h2>자주 묻는 질문</h2>
+        <p>방문 전에 많이 물어보시는 내용을 모았습니다.</p>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>일요일에도 영업하나요?</summary>
+          <div class="faq-body">네, 월요일부터 일요일까지 매일 오전 10시부터 오후 8시까지 영업합니다.</div>
+        </details>
+        <details class="faq-item">
+          <summary>주차는 어디에 하면 되나요?</summary>
+          <div class="faq-body">월드코아 건물 지하 주차장(약 40대)을 이용하시면 되며, 매장 이용 시 2시간 무료 주차가 가능합니다.</div>
+        </details>
+        <details class="faq-item">
+          <summary>정밀 검사는 예약이 필요한가요?</summary>
+          <div class="faq-body">피팅·A/S·수령은 약 30분, 정밀 양안시기능검사는 약 1시간 정도 걸립니다. 네이버 예약은 30분 단위로 열려 있으니, 정밀검사를 원하실 때는 연속 2타임을 한 타임씩 따로 두 번 예약해 주시거나 전화(042-823-2070)로 문의해 주세요.</div>
+        </details>
+        <details class="faq-item">
+          <summary>호야 마이오스마트를 취급하나요?</summary>
+          <div class="faq-body">네, 안경가게 봄은 호야 마이오스마트(변색 카멜레온 · 클리어) 정품 취급 안경원입니다. 아이의 생활 습관과 얼굴형에 맞춰 상담 및 피팅해 드립니다.</div>
+        </details>
+        <details class="faq-item">
+          <summary>오클리·스포츠고글 도수가공도 가능한가요?</summary>
+          <div class="faq-body">네, 오클리 선글라스와 스포츠고글 도수가공 상담 및 작업을 진행하고 있습니다. 찾으시는 모델이나 도수 가능 여부는 전화로 미리 문의해 주세요.</div>
+        </details>
+        <details class="faq-item">
+          <summary>온통대전·온누리 상품권 결제가 되나요?</summary>
+          <div class="faq-body">네, 온통대전과 디지털 온누리 QR 결제가 가능한 가맹점이며 Npay 커넥트 결제도 지원합니다.</div>
+        </details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-brand">안경가게 봄</div>
+    <div>대전 유성구 은구비로 36 월드코아 1층 117호 (지족동 · 노은동 · 노은2동 인근) · 전화 042-823-2070</div>
+    <div>매일 10:00–20:00 (일요일 영업) · 지하주차장 2시간 무료 (40대)</div>
+  </div>
+</footer>
+
+<div class="bottom-bar" aria-label="빠른 메뉴">
+  <div class="bottom-grid">
+    <a class="bottom-btn primary" href="https://m.booking.naver.com/booking/6/bizes/1798310/items/8303871" target="_blank" rel="noopener">예약</a>
+    <a class="bottom-btn" href="tel:042-823-2070">전화</a>
+    <a class="bottom-btn" href="https://place.map.kakao.com/17915785" target="_blank" rel="noopener">카카오맵</a>
+    <a class="bottom-btn" href="https://www.tmap.co.kr/tmap2/mobile/route.jsp?name=%EC%95%88%EA%B2%BD%EA%B0%80%EA%B2%8C%EB%B4%84&lon=127.319022&lat=36.375573" target="_blank" rel="noopener">티맵</a>
+  </div>
+</div>
+
+</body>
+</html>
